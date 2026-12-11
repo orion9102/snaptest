@@ -83,6 +83,6 @@ jobs:
             echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
             docker pull "$IMAGE"
             docker rm -f snaptest >/dev/null 2>&1 || true
-            docker run -d --name snaptest --restart unless-stopped -p 8787:80 "$IMAGE"
+            docker run -d --name snaptest --restart unless-stopped -p 5713:80 "$IMAGE"
             docker image prune -f
             echo "Deployed $IMAGE"
