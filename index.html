@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>广告展示测试页 · Ad Display Test</title>
+
+<!-- ============ 1. Google Publisher Tag (GPT) ============ -->
+<!-- 用 Google 官方的测试广告位，localhost 也能返回广告，用于验证加载链路 -->
+<script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"></script>
+<script>
+  window.googletag = window.googletag || { cmd: [] };
+  googletag.cmd.push(function () {
+    googletag
+      .defineSlot('/6355419/Travel/Europe/France/Paris', [300, 250], 'gpt-slot-1')
+      .addService(googletag.pubads());
+    googletag
+      .defineSlot('/6355419/Travel', [728, 90], 'gpt-slot-2')
+      .addService(googletag.pubads());
+    googletag.pubads().enableSingleRequest();
+    window.__gptEvents = [];
+    googletag.pubads().addEventListener('slotRenderEnded', function (e) {
+      window.__gptEvents.push({
+        slot: e.slot.getSlotElementId(),
+        isEmpty: e.isEmpty,
+        size: e.size
+      });
+    });
+    googletag.enableServices();
+  });
+</script>
+
+<!-- ============ 2. Google AdSense ============ -->
+<!-- 把 ca-pub-0000000000000000 换成你自己的发布商 ID -->
+<script async
+  src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0000000000000000"
+  crossorigin="anonymous"></script>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <h1>咖啡冲煮笔记</h1>
+  <p class="tagline">一个用来测试广告投放的静态页面 · 本地预览地址 http://localhost:8787</p>
+</header>
+
+<main>
+  <article>
+    <h2>手冲的三个变量</h2>
+    <p>
+      决定一杯手冲味道的主要是三件事：研磨度、水温、注水节奏。多数人一开始只调豆子
+      和水粉比，但真正让风味产生大幅变化的往往是研磨度。磨得过细会过度萃取，喝起来
+      发苦、发涩；磨得过粗则萃取不足，酸味突出、余韵单薄。
+    </p>
+    <p>
+      水温建议从 92°C 开始试。浅烘豆结构致密，需要更高的温度把甜感拉出来；深烘豆则
+      相反，88°C 左右更不容易把焦苦味带出来。
+    </p>
+  </article>
+
+  <!-- ===== 广告位 A：GPT 测试广告（300x250）===== -->
+  <section class="ad-block">
+    <div class="ad-label">广告位 A · GPT 测试广告 300×250</div>
+    <div id="gpt-slot-1" class="ad-frame" style="min-width:300px;min-height:250px">
+      <script>
+        googletag.cmd.push(function () {
+          googletag.display('gpt-slot-1');
+        });
+      </script>
+    </div>
+    <div class="ad-status" data-status-for="gpt-slot-1">检测中…</div>
+  </section>
+
+  <article>
+    <h2>关于注水</h2>
+    <p>
+      闷蒸阶段用两倍于粉重的水量，静置 30 秒，让二氧化碳排出。之后分段注水，每段之间
+      等水位下降到粉层附近再继续。全程控制在 2 分 15 秒到 2 分 45 秒之间，超过三分钟
+      基本可以判断研磨度偏细了。
+    </p>
+    <p>
+      滤杯的形状也有影响。锥形滤杯水流集中、萃取偏强，适合突出单一风味；平底滤杯
+      萃取更均匀，更容易做出平衡感。
+    </p>
+  </article>
+
+  <!-- ===== 广告位 B：GPT 测试广告（728x90）===== -->
+  <section class="ad-block">
+    <div class="ad-label">广告位 B · GPT 测试广告 728×90</div>
+    <div id="gpt-slot-2" class="ad-frame" style="min-height:90px">
+      <script>
+        googletag.cmd.push(function () {
+          googletag.display('gpt-slot-2');
+        });
+      </script>
+    </div>
+    <div class="ad-status" data-status-for="gpt-slot-2">检测中…</div>
+  </section>
+
+  <article>
+    <h2>豆子怎么挑</h2>
+    <p>
+      看烘焙日期，不看保质期。手冲豆在烘焙后 7 到 21 天风味最稳定，太新鲜排气旺盛，
+      注水容易乱；放太久则香气衰减明显。包装上只写保质期不写烘焙日的，基本可以跳过。
+    </p>
+  </article>
+
+  <!-- ===== 广告位 C：真实 AdSense ===== -->
+  <section class="ad-block">
+    <div class="ad-label">广告位 C · AdSense（需要你自己的 pub-id + 已审核域名）</div>
+    <div class="ad-frame">
+      <ins class="adsbygoogle"
+           style="display:block;width:100%"
+           data-ad-client="ca-pub-0000000000000000"
+           data-ad-slot="0000000000"
+           data-ad-format="auto"
+           data-full-width-responsive="true"
+           data-adtest="on"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+    <div class="ad-status" data-status-for="adsense">检测中…</div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>静态测试页 · 无后端 · 广告状态由页面脚本自动检测</p>
+</footer>
+
+<section id="diagnostics">
+  <h2>诊断面板</h2>
+  <table id="diag-table">
+    <thead>
+      <tr><th>检查项</th><th>结果</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  <p class="hint">
+    如果 AdSense 显示“未填充”，常见原因：发布商 ID 不对、站点未通过 AdSense 审核、
+    当前域名不在 AdSense 的站点列表里（localhost 一定不会投放）、或者被浏览器的广告
+    拦截插件挡掉了。
+  </p>
+</section>
+
+<script src="check-ads.js"></script>
+</body>
+</html>
