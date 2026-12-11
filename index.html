@@ -5,35 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>广告展示测试页 · Ad Display Test</title>
 
-<!-- ============ 1. Google Publisher Tag (GPT) ============ -->
-<!-- 用 Google 官方的测试广告位，localhost 也能返回广告，用于验证加载链路 -->
-<script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"></script>
-<script>
-  window.googletag = window.googletag || { cmd: [] };
-  googletag.cmd.push(function () {
-    googletag
-      .defineSlot('/6355419/Travel/Europe/France/Paris', [300, 250], 'gpt-slot-1')
-      .addService(googletag.pubads());
-    googletag
-      .defineSlot('/6355419/Travel', [728, 90], 'gpt-slot-2')
-      .addService(googletag.pubads());
-    googletag.pubads().enableSingleRequest();
-    window.__gptEvents = [];
-    googletag.pubads().addEventListener('slotRenderEnded', function (e) {
-      window.__gptEvents.push({
-        slot: e.slot.getSlotElementId(),
-        isEmpty: e.isEmpty,
-        size: e.size
-      });
-    });
-    googletag.enableServices();
-  });
-</script>
-
-<!-- ============ 2. Google AdSense ============ -->
-<!-- 把 ca-pub-0000000000000000 换成你自己的发布商 ID -->
+<!-- Google AdSense 自动广告：只加载这一个脚本，不放手动广告位 -->
 <script async
-  src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0000000000000000"
+  src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6026474364123492"
   crossorigin="anonymous"></script>
 
 <link rel="stylesheet" href="style.css">
@@ -42,7 +16,7 @@
 
 <header class="site-header">
   <h1>咖啡冲煮笔记</h1>
-  <p class="tagline">一个用来测试广告投放的静态页面 · 本地预览地址 http://localhost:8787</p>
+  <p class="tagline">一个用来测试广告投放的静态页面 · 本地预览地址 http://localhost:8788</p>
 </header>
 
 <main>
@@ -59,19 +33,6 @@
     </p>
   </article>
 
-  <!-- ===== 广告位 A：GPT 测试广告（300x250）===== -->
-  <section class="ad-block">
-    <div class="ad-label">广告位 A · GPT 测试广告 300×250</div>
-    <div id="gpt-slot-1" class="ad-frame" style="min-width:300px;min-height:250px">
-      <script>
-        googletag.cmd.push(function () {
-          googletag.display('gpt-slot-1');
-        });
-      </script>
-    </div>
-    <div class="ad-status" data-status-for="gpt-slot-1">检测中…</div>
-  </section>
-
   <article>
     <h2>关于注水</h2>
     <p>
@@ -85,48 +46,21 @@
     </p>
   </article>
 
-  <!-- ===== 广告位 B：GPT 测试广告（728x90）===== -->
-  <section class="ad-block">
-    <div class="ad-label">广告位 B · GPT 测试广告 728×90</div>
-    <div id="gpt-slot-2" class="ad-frame" style="min-height:90px">
-      <script>
-        googletag.cmd.push(function () {
-          googletag.display('gpt-slot-2');
-        });
-      </script>
-    </div>
-    <div class="ad-status" data-status-for="gpt-slot-2">检测中…</div>
-  </section>
-
   <article>
     <h2>豆子怎么挑</h2>
     <p>
       看烘焙日期，不看保质期。手冲豆在烘焙后 7 到 21 天风味最稳定，太新鲜排气旺盛，
       注水容易乱；放太久则香气衰减明显。包装上只写保质期不写烘焙日的，基本可以跳过。
     </p>
+    <p>
+      产地只是参考。同样是埃塞俄比亚，日晒和水洗的风味差别比产地标签大得多。先确定
+      自己喜欢干净的酸还是厚重的甜，再按处理法去选，比按国家名去选更不容易踩坑。
+    </p>
   </article>
-
-  <!-- ===== 广告位 C：真实 AdSense ===== -->
-  <section class="ad-block">
-    <div class="ad-label">广告位 C · AdSense（需要你自己的 pub-id + 已审核域名）</div>
-    <div class="ad-frame">
-      <ins class="adsbygoogle"
-           style="display:block;width:100%"
-           data-ad-client="ca-pub-0000000000000000"
-           data-ad-slot="0000000000"
-           data-ad-format="auto"
-           data-full-width-responsive="true"
-           data-adtest="on"></ins>
-      <script>
-        (adsbygoogle = window.adsbygoogle || []).push({});
-      </script>
-    </div>
-    <div class="ad-status" data-status-for="adsense">检测中…</div>
-  </section>
 </main>
 
 <footer class="site-footer">
-  <p>静态测试页 · 无后端 · 广告状态由页面脚本自动检测</p>
+  <p>静态测试页 · 无后端 · AdSense 自动广告（ca-pub-6026474364123492）</p>
 </footer>
 
 <section id="diagnostics">
@@ -138,9 +72,9 @@
     <tbody></tbody>
   </table>
   <p class="hint">
-    如果 AdSense 显示“未填充”，常见原因：发布商 ID 不对、站点未通过 AdSense 审核、
-    当前域名不在 AdSense 的站点列表里（localhost 一定不会投放）、或者被浏览器的广告
-    拦截插件挡掉了。
+    自动广告由 AdSense 自己决定插在哪里，页面上没有预留广告位。本地预览时脚本能加载，
+    但 localhost 不在已审核域名里，不会真正投放。部署到已添加到 AdSense 站点列表的
+    域名后，广告才会出现。被浏览器广告拦截插件屏蔽时，脚本本身也会加载失败。
   </p>
 </section>
 

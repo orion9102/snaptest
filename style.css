@@ -32,49 +32,6 @@ article { margin: 36px 0; }
 article h2 { font-size: 19px; margin: 0 0 10px; }
 article p { margin: 0 0 14px; font-size: 15.5px; }
 
-/* ---- 广告位 ---- */
-.ad-block {
-  margin: 40px 0;
-  padding: 14px;
-  border: 1px dashed var(--line);
-  border-radius: 10px;
-  background: #fcfcfd;
-}
-
-.ad-label {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--muted);
-  text-transform: none;
-  margin-bottom: 10px;
-}
-
-.ad-frame {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: auto;
-  width: 100%;
-  min-height: 90px;
-  background:
-    repeating-linear-gradient(45deg,
-      #f7f7f8 0 10px, #fff 10px 20px);
-  border-radius: 6px;
-}
-
-.ad-status {
-  margin-top: 10px;
-  display: inline-block;
-  padding: 3px 10px;
-  border-radius: 20px;
-  font-size: 12.5px;
-  font-weight: 600;
-  background: var(--wait-bg);
-  color: var(--wait-fg);
-}
-.ad-status.ok  { background: var(--ok-bg);  color: var(--ok-fg); }
-.ad-status.bad { background: var(--bad-bg); color: var(--bad-fg); }
-
 /* ---- 诊断面板 ---- */
 #diagnostics {
   margin-top: 56px;
