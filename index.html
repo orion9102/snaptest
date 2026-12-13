@@ -5,10 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>广告展示测试页 · Ad Display Test</title>
 
-<!-- Google AdSense 自动广告：只加载这一个脚本，不放手动广告位 -->
-<script async
-  src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6026474364123492"
-  crossorigin="anonymous"></script>
+<!-- ORCA SDK 配置（由 ads.config.json 生成，勿手改） -->
+<script>
+  window.__ADS_CONFIG__ = {
+  "adClient": "ca-pub-6026474364123492",
+  "defaultChannel": "8208820479",
+  "telemetryEndpoint": "https://ts.tpxul.com/telemetry?source=orca-sdk"
+};
+</script>
+<script src="/static/js/fake-traffic-detect.js" defer></script>
+<script src="/static/js/ads-sdk.js" defer></script>
+<script src="/static/js/ad-tracker.js" defer></script>
 
 <link rel="stylesheet" href="style.css">
 </head>

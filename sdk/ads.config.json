@@ -1,0 +1,5 @@
+{
+  "adClient": "ca-pub-6026474364123492",
+  "defaultChannel": "8208820479",
+  "telemetryEndpoint": "https://ts.tpxul.com/telemetry?source=orca-sdk"
+}
