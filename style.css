@@ -4,8 +4,7 @@
   --muted: #6b6b70;
   --line: #e3e3e6;
   --accent: #0a62d0;
-  --card: rgba(255,255,255,0.85);
-  --shadow: 0 8px 32px rgba(0,0,0,0.08);
+  --card: rgba(255,255,255,0.9);
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -18,36 +17,61 @@ html, body {
   overflow: hidden; user-select: none;
 }
 
-#app { position: relative; width: 100vw; height: 100vh; }
+#app { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
 
-.screen { position: absolute; inset: 0; display: none; flex-direction: column; }
-.screen.active { display: flex; }
+/* Three.js 画布占满整个窗口 */
+#canvasWrap {
+  position: absolute; inset: 0; width: 100vw; height: 100vh; z-index: 0;
+}
+#canvasWrap canvas { display: block; width: 100%; height: 100%; }
 
-/* 主菜单 / 结束卡 */
+/* UI 叠加层 */
+#uiOverlay {
+  position: absolute; inset: 0; z-index: 10; pointer-events: none;
+  width: 100vw; height: 100vh;
+}
+
+/* HUD（左上） */
+#hud {
+  position: absolute; top: 0; left: 0; pointer-events: none;
+  display: flex; align-items: center; gap: 24px; padding: 16px 20px;
+}
+.hud-item { pointer-events: auto; background: var(--card); border-radius: 12px;
+  padding: 6px 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+.hud-item .label { display: inline; font-size: 11px; color: var(--muted); margin-right: 6px; }
+.hud-item span:last-child { font-size: 18px; font-weight: 700; }
+
+/* 全屏卡片 */
+.ui-screen {
+  position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+  pointer-events: auto;
+}
+.ui-screen.active { display: flex; }
+
 .card {
   margin: auto; padding: 32px 24px;
-  width: min(420px, 90vw);
+  width: min(420px, 88vw);
   background: var(--card); border-radius: 20px;
-  box-shadow: var(--shadow); backdrop-filter: blur(12px);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.16); backdrop-filter: blur(16px);
   text-align: center;
 }
-.card h1 { margin: 0 0 4px; font-size: 30px; letter-spacing: -0.5px; }
-.card h2 { margin: 0 0 12px; font-size: 24px; }
-.card .sub { color: var(--muted); font-size: 14px; margin: 0 0 24px; }
+.card h1 { margin: 0 0 6px; font-size: 30px; letter-spacing: -0.5px; }
+.card h2 { margin: 0 0 10px; font-size: 24px; }
+.card .sub { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
 .card .stats, .end-stats {
-  display: grid; grid-template-columns: repeat(3,1fr); gap: 12px;
-  margin: 16px 0 24px;
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 10px;
+  margin: 14px 0 22px;
 }
 .card .stats div, .end-stats div {
-  background: rgba(0,0,0,0.04); border-radius: 12px; padding: 10px 6px;
+  background: rgba(0,0,0,0.05); border-radius: 12px; padding: 10px 6px;
 }
 .label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
 .card .stats span:last-child, .end-stats span:last-child { font-size: 18px; font-weight: 600; }
 
-.big { font-size: 64px; font-weight: 700; line-height: 1; margin: 8px 0 4px; color: var(--accent); }
-.end-best-hint { color: var(--muted); font-size: 13px; min-height: 18px; }
+.big { font-size: 60px; font-weight: 700; line-height: 1; margin: 6px 0 4px; color: var(--accent); }
+#endBestHint { color: var(--muted); font-size: 13px; min-height: 18px; }
 
-.btn-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 button {
   border: none; border-radius: 12px; padding: 12px 24px;
   font-size: 15px; font-weight: 600; cursor: pointer;
@@ -56,32 +80,13 @@ button {
 button:active { transform: scale(0.97); }
 button.primary { background: var(--accent); color: #fff; }
 button.ghost { background: rgba(0,0,0,0.06); color: var(--fg); }
-button.icon-btn { width: 40px; height: 40px; padding: 0; border-radius: 50%; background: rgba(255,255,255,0.8); }
 
-.hint { margin-top: 20px; font-size: 12px; color: var(--muted); line-height: 1.7; }
+.hint { margin-top: 18px; font-size: 12px; color: var(--muted); line-height: 1.7; }
 
-/* 游戏 HUD */
-#hud {
-  position: absolute; top: 0; left: 0; right: 0; z-index: 10;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 12px 16px; pointer-events: none;
-}
-.hud-item { pointer-events: auto; background: rgba(255,255,255,0.85); border-radius: 12px;
-  padding: 6px 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-.hud-item .label { display: inline; font-size: 11px; color: var(--muted); margin-right: 6px; }
-.hud-item span:last-child { font-size: 18px; font-weight: 700; }
-#btnPause { pointer-events: auto; }
-
-#canvasWrap { flex: 1; position: relative; }
-#canvasWrap canvas { display: block; width: 100%; height: 100%; }
-
+/* 触摸提示（底部居中） */
 #touchHint {
-  position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
-  font-size: 12px; color: var(--muted); background: rgba(255,255,255,0.7);
-  padding: 6px 12px; border-radius: 999px; pointer-events: none;
-  opacity: 0.8;
-}
-
-@media (min-width: 640px) {
-  #app { max-width: 600px; margin: 0 auto; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+  position: absolute; bottom: 34px; left: 50%; transform: translateX(-50%);
+  font-size: 12px; color: rgba(255,255,255,0.85);
+  background: rgba(0,0,0,0.45); padding: 6px 14px; border-radius: 999px;
+  pointer-events: none; backdrop-filter: blur(8px);
 }

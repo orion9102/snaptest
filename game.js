@@ -221,7 +221,7 @@ function saveGame() {
 
 /* ==================== 游戏流程 ==================== */
 function showScreen(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.ui-screen').forEach(s => s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
 }
 
@@ -235,8 +235,8 @@ function startGame() {
   for (let i = 0; i < 3; i++) spawnRandom();
 
   updateHUD();
-  showScreen('screen-game');
-  // 画布此时可见，重新测量尺寸
+  const hud = document.getElementById('hud'); if (hud) hud.style.display = 'flex';
+  // 画布始终可见，重新测量尺寸
   setTimeout(onResize, 0);
   gameState = 'playing';
   lastTime = null;
@@ -508,6 +508,7 @@ function checkGameOver() {
 
 function endGame() {
   gameState = 'ended';
+  const hud2 = document.getElementById('hud'); if (hud2) hud2.style.display = 'none';
   saveGame();
   document.getElementById('endScore').textContent = score;
   document.getElementById('endMax').textContent = maxNum;
@@ -583,9 +584,11 @@ function bindUI() {
   document.getElementById('btnStart').addEventListener('click', startGame);
   document.getElementById('btnAgain').addEventListener('click', startGame);
   document.getElementById('btnMenu').addEventListener('click', () => {
+    const hud3 = document.getElementById('hud'); if (hud3) hud3.style.display = 'none';
     showScreen('screen-menu');
   });
-  document.getElementById('btnPause').addEventListener('click', () => {
+  const btnPause = document.getElementById('btnPause');
+  if (btnPause) btnPause.addEventListener('click', () => {
     // 暂停仅切换 settled，防止误触；实际单人游戏可忽略
     settled = !settled;
   });
@@ -596,6 +599,7 @@ function main() {
   loadSave();
   initThree();
   bindInput();
+  const hud0 = document.getElementById('hud'); if (hud0) hud0.style.display = 'none';
   bindUI();
   showScreen('screen-menu');
 }
