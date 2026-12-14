@@ -21,58 +21,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<div id="app">
-  <!-- Three.js 全屏画布 -->
   <div id="canvasWrap"></div>
-
-  <!-- UI 叠加层（全屏，由 Three.js 画布承载背景） -->
-  <div id="uiOverlay">
-    <div id="hud" class="ui-panel">
-      <div class="hud-item"><span class="label">分数</span><span id="score">0</span></div>
-      <div class="hud-item"><span class="label">最大</span><span id="maxNum">0</span></div>
-    </div>
-
-    <!-- 主菜单 -->
-    <div id="screen-menu" class="ui-screen active">
-      <div class="card">
-        <h1>3D 合并方块</h1>
-        <p class="sub">2408 · 三维空间里的数字合并</p>
-        <div class="stats">
-          <div><span class="label">历史最高分</span><span id="bestScore">0</span></div>
-          <div><span class="label">历史最大数字</span><span id="bestNumber">0</span></div>
-          <div><span class="label">已玩局数</span><span id="games">0</span></div>
-        </div>
-        <button id="btnStart" class="primary">开始游戏</button>
-        <div class="hint">
-          手机：滑动屏幕推动方块；双指旋转视角。<br>
-          桌面：WASD/方向键倾斜容器；鼠标拖拽旋转视角。
-        </div>
-      </div>
-    </div>
-
-    <!-- 结束/出品 -->
-    <div id="screen-end" class="ui-screen">
-      <div class="card">
-        <h2>本局结束</h2>
-        <div class="big" id="endScore">0</div>
-        <p class="sub" id="endBestHint"></p>
-        <div class="end-stats">
-          <div><span class="label">最大数字</span><span id="endMax">0</span></div>
-          <div><span class="label">合并次数</span><span id="endMerges">0</span></div>
-          <div><span class="label">历史最高</span><span id="endBest">0</span></div>
-        </div>
-        <div class="btn-row">
-          <button id="btnAgain" class="primary">再来一局</button>
-          <button id="btnMenu" class="ghost">返回主菜单</button>
-        </div>
-      </div>
-    </div>
-
-    <div id="touchHint">滑动推动方块 · 双指旋转视角</div>
-  </div>
-</div>
-
-<script src="game.js"></script>
+  <script src="game.js"></script>
 </body>
 </html>
