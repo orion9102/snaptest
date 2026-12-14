@@ -108,7 +108,6 @@ function startGame(){
   settled=true;movedThisTurn=false;cubes.forEach(c=>removeCube(c));cubes=[];
   for(let i=0;i<3;i++)spawnRandom();
   gameState='playing';uiNeedsRebuild=true;lastScoreForHUD=-1;lastTime=null;accTime=0;
-  requestAnimationFrame(animate);
 }
 
 function spawnRandom(){
@@ -264,7 +263,7 @@ function buildMenuUI(){
   },cardW,cardH);
   addWidget(card,0,0,cardW,cardH,null);
   const btn=makeCanvasSprite(()=>{},200,46);btn.material.opacity=0;
-  addWidget(btn,0,-cardH/2+200+23,200,46,()=>startGame());
+  addWidget(btn,0,cardH/2-223,200,46,()=>startGame());
 }
 
 function buildEndUI(){
@@ -290,9 +289,9 @@ function buildEndUI(){
   },cardW,cardH);
   addWidget(card,0,0,cardW,cardH,null);
   const again=makeCanvasSprite(()=>{},200,46);again.material.opacity=0;
-  addWidget(again,-110,-cardH/2+260+23,200,46,()=>startGame());
+  addWidget(again,-110,cardH/2-283,200,46,()=>startGame());
   const menu=makeCanvasSprite(()=>{},200,46);menu.material.opacity=0;
-  addWidget(menu,110,-cardH/2+260+23,200,46,()=>{gameState='menu';uiNeedsRebuild=true;});
+  addWidget(menu,110,cardH/2-283,200,46,()=>{gameState='menu';uiNeedsRebuild=true;});
 }
 
 function updateHUDSprite(){
