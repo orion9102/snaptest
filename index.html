@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>广告展示测试页 · Ad Display Test</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>3D 合并方块 · 2408</title>
 
 <!-- ORCA SDK 配置（由 ads.config.json 生成，勿手改） -->
 <script>
@@ -17,58 +17,60 @@
 <script src="/static/js/ads-sdk.js" defer></script>
 <script src="/static/js/ad-tracker.js" defer></script>
 
+<script src="/static/js/three.min.js"></script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="site-header">
-  <h1>咖啡冲煮笔记</h1>
-  <p class="tagline">一个用来测试广告投放的静态页面 · 本地预览地址 http://localhost:8788</p>
-</header>
+<div id="app">
+  <!-- 主菜单 -->
+  <section id="screen-menu" class="screen active">
+    <div class="card">
+      <h1>3D 合并方块</h1>
+      <p class="sub">2408 · 三维空间里的数字合并</p>
+      <div class="stats">
+        <div><span class="label">历史最高分</span><span id="bestScore">0</span></div>
+        <div><span class="label">历史最大数字</span><span id="bestNumber">0</span></div>
+        <div><span class="label">已玩局数</span><span id="games">0</span></div>
+      </div>
+      <button id="btnStart" class="primary">开始游戏</button>
+      <div class="hint">
+        手机：滑动屏幕推动方块；双指旋转视角。<br>
+        桌面：WASD/方向键倾斜容器；鼠标拖拽旋转视角。
+      </div>
+    </div>
+  </section>
 
-<main>
-  <article>
-    <h2>手冲的三个变量</h2>
-    <p>
-      决定一杯手冲味道的主要是三件事：研磨度、水温、注水节奏。多数人一开始只调豆子
-      和水粉比，但真正让风味产生大幅变化的往往是研磨度。磨得过细会过度萃取，喝起来
-      发苦、发涩；磨得过粗则萃取不足，酸味突出、余韵单薄。
-    </p>
-    <p>
-      水温建议从 92°C 开始试。浅烘豆结构致密，需要更高的温度把甜感拉出来；深烘豆则
-      相反，88°C 左右更不容易把焦苦味带出来。
-    </p>
-  </article>
+  <!-- 游戏中 -->
+  <section id="screen-game" class="screen">
+    <div id="hud">
+      <div class="hud-item"><span class="label">分数</span><span id="score">0</span></div>
+      <div class="hud-item"><span class="label">最大</span><span id="maxNum">0</span></div>
+      <button id="btnPause" class="icon-btn">⏸</button>
+    </div>
+    <div id="canvasWrap"></div>
+    <div id="touchHint">滑动推动方块 · 双指旋转视角</div>
+  </section>
 
-  <article>
-    <h2>关于注水</h2>
-    <p>
-      闷蒸阶段用两倍于粉重的水量，静置 30 秒，让二氧化碳排出。之后分段注水，每段之间
-      等水位下降到粉层附近再继续。全程控制在 2 分 15 秒到 2 分 45 秒之间，超过三分钟
-      基本可以判断研磨度偏细了。
-    </p>
-    <p>
-      滤杯的形状也有影响。锥形滤杯水流集中、萃取偏强，适合突出单一风味；平底滤杯
-      萃取更均匀，更容易做出平衡感。
-    </p>
-  </article>
+  <!-- 结束/出品 -->
+  <section id="screen-end" class="screen">
+    <div class="card">
+      <h2>本局结束</h2>
+      <div class="big" id="endScore">0</div>
+      <p class="sub" id="endBestHint"></p>
+      <div class="end-stats">
+        <div><span class="label">最大数字</span><span id="endMax">0</span></div>
+        <div><span class="label">合并次数</span><span id="endMerges">0</span></div>
+        <div><span class="label">历史最高</span><span id="endBest">0</span></div>
+      </div>
+      <div class="btn-row">
+        <button id="btnAgain" class="primary">再来一局</button>
+        <button id="btnMenu" class="ghost">返回主菜单</button>
+      </div>
+    </div>
+  </section>
+</div>
 
-  <article>
-    <h2>豆子怎么挑</h2>
-    <p>
-      看烘焙日期，不看保质期。手冲豆在烘焙后 7 到 21 天风味最稳定，太新鲜排气旺盛，
-      注水容易乱；放太久则香气衰减明显。包装上只写保质期不写烘焙日的，基本可以跳过。
-    </p>
-    <p>
-      产地只是参考。同样是埃塞俄比亚，日晒和水洗的风味差别比产地标签大得多。先确定
-      自己喜欢干净的酸还是厚重的甜，再按处理法去选，比按国家名去选更不容易踩坑。
-    </p>
-  </article>
-</main>
-
-<footer class="site-footer">
-  <p>静态测试页 · 无后端 · AdSense 自动广告（ca-pub-6026474364123492）</p>
-</footer>
-
+<script src="game.js"></script>
 </body>
 </html>
